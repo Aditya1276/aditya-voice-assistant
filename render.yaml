@@ -1,0 +1,25 @@
+# Render Blueprint — free Node web service for the ADITYA backend (SSE streaming).
+# Deploy: https://render.com/deploy?repo=https://github.com/Aditya1276/aditya-voice-assistant
+# After signing in with GitHub, paste your GROQ_API_KEY when Render prompts for it.
+services:
+  - type: web
+    name: aditya-voice-assistant-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_REASONING_EFFORT
+        value: low
+      # Browser origins allowed by CORS: GitHub Pages site + local Vite dev server.
+      - key: CLIENT_ORIGIN
+        value: https://aditya1276.github.io,http://localhost:5178
+      - key: NODE_VERSION
+        value: 22.20.0

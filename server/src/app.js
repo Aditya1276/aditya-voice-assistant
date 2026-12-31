@@ -9,6 +9,10 @@ import { errorHandler } from './middleware/errorHandler.js';
 export function createApp() {
   const app = express();
 
+  // One reverse proxy in front of the app in production (Render/Railway/etc.).
+  // This lets express-rate-limit read the real client IP from X-Forwarded-For safely.
+  app.set('trust proxy', 1);
+
   const allowedOrigins = config.clientOrigin.split(',').map((o) => o.trim()).filter(Boolean);
   app.use(cors({
     origin: (origin, callback) => {
