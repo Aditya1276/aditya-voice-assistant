@@ -4,6 +4,15 @@
 
 ADITYA is a real-time, voice-enabled AI assistant built from the Google Stitch visual export (`design-reference/code.html`, `design-reference/screen.png`). It streams responses from Groq over Server-Sent Events (SSE), recognizes speech with the browser-native Web Speech API, and speaks replies sentence-by-sentence as they arrive — with no fake timers, no fake streaming, and no paid third-party voice services.
 
+## Live Demo
+
+| What | URL |
+| --- | --- |
+| **App (GitHub Pages)** | **https://aditya1276.github.io/aditya-voice-assistant/** |
+| **API (Render free web service)** | https://aditya-voice-assistant-api.onrender.com/api/health |
+
+> The backend runs on Render's free tier, which sleeps after 15 minutes of inactivity. The first message after a quiet period can take ~30–60 seconds while the API wakes up; after that responses stream normally.
+
 ---
 
 ## 1. Overview
@@ -303,6 +312,7 @@ cd server && npm test     # 6 tests: health, validation, missing key, SSE parsin
 - **Real Groq API with a configured `GROQ_API_KEY`:** direct SSE call returned first token in ≈665 ms (`done` event, 200, `text/event-stream`); browser UI streamed a real payment-gateway answer through `processing → speaking`; a Hindi-language question produced a Devanagari Hindi answer; a refund/OTP/CVV request was refused safely (no fabricated refund status, warned not to share OTP/CVV); **Stop pressed during `processing`** cancelled the request, returned to `idle`, and no further tokens arrived for 2 s.
 - End-to-end streaming through a local SSE fixture (before the key was added): incremental text rendering, Stop aborting the upstream fixture (`[fixture] upstream aborted by client`), conversation persistence, regenerate, delete, settings, error recovery, responsive drawer, zero console errors on clean load.
 - Voice state machine (`listening`, interim transcript, final transcript → chat send, `not-allowed` error → Retry) verified with a browser-injected `SpeechRecognition` mock.
+- **Production deployment:** GitHub Actions workflow *Deploy frontend to GitHub Pages* completed successfully; the Pages site returns `200` with assets under `/aditya-voice-assistant/`; the Render Blueprint sync deployed `aditya-voice-assistant-api`, `/api/health` returns `200` with `apiKeyConfigured: true`; CORS preflight from `https://aditya1276.github.io` returns `204` with the matching `Access-Control-Allow-Origin`, while a foreign origin is rejected; the live Pages site showed `Online`, streamed a real Groq answer via `OPTIONS → 204` and `POST /api/chat → 200`, and finished with zero console errors (first token ≈1.6 s through Render).
 
 **Unverified (environment limits — see §18):**
 - Real microphone capture and audible TTS playback (headless in-app Chromium has no mic device or audio output; only English `en-US` system voices are installed, so `onend` from the speech engine does not fire there).
@@ -340,3 +350,39 @@ cd server && npm test     # 6 tests: health, validation, missing key, SSE parsin
 - server-side conversation persistence with authentication,
 - tool calling with explicit user confirmation,
 - accessibility audit with screen readers and device-level mobile testing.
+
+---
+
+## 19. Free Deployment (GitHub Pages + Render)
+
+The app is hosted for free with a static frontend on GitHub Pages and the Node/SSE backend on Render's free web-service tier.
+
+| Piece | Host | Config |
+| --- | --- | --- |
+| Frontend (`client/`) | GitHub Pages via `.github/workflows/deploy-pages.yml` | Builds with `VITE_BASE_PATH=/aditya-voice-assistant/` on every push to `main` that touches `client/`; runs client tests before building |
+| Backend (`server/`) | Render Blueprint (`render.yaml`) | Free plan, Singapore region, health check `/api/health`, `GROQ_API_KEY` prompted at deploy time (`sync: false`, never committed) |
+
+**Live URLs**
+- App: https://aditya1276.github.io/aditya-voice-assistant/
+- API health: https://aditya-voice-assistant-api.onrender.com/api/health
+
+**How the pieces are wired**
+1. The Pages workflow injects the backend URL at build time via `VITE_API_BASE_URL`, defaulting to `https://aditya-voice-assistant-api.onrender.com`. Override it by creating a repository variable named `VITE_API_BASE_URL` (Settings → Secrets and variables → Actions → Variables).
+2. `render.yaml` sets `CLIENT_ORIGIN=https://aditya1276.github.io,http://localhost:5178`, so CORS accepts both the deployed site and local dev. `app.set('trust proxy', 1)` lets rate limiting read the real client IP behind Render's proxy.
+3. The Express server already binds `0.0.0.0` and uses `process.env.PORT`, so Render can route to it without changes.
+
+**To redeploy the backend manually**
+- Push a change under `server/` and run **Manual sync** on the Blueprint in Render, or trigger a deploy from the Render dashboard.
+
+**Free-tier notes**
+- Render free instances spin down after 15 minutes of inactivity, so the first request afterwards can take ~30–60 seconds to wake. GitHub Pages stays instant, so the UI loads immediately and the header shows *Online* once the health check succeeds.
+- Do **not** commit `server/.env`; production secrets live only in Render's environment variables.
+
+**Deploy your own copy**
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Aditya1276/aditya-voice-assistant)
+
+1. Fork or clone this repository.
+2. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions** (the included workflow publishes on the next push to `main`).
+3. In the Pages workflow, change `VITE_BASE_PATH` to `/<your-repo-name>/` and point `VITE_API_BASE_URL` at your own backend URL.
+4. Click **Deploy to Render** above, sign in with GitHub, and paste your `GROQ_API_KEY` when prompted. Update `CLIENT_ORIGIN` in `render.yaml` (and `name` if needed) to match your own GitHub Pages origin.

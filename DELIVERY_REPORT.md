@@ -23,7 +23,7 @@
 | 17 | Friendly error messages | **Verified** | Provider error mapping (`401`, `429`, `404`, `500`, `400`), missing-key `503`, mic permission errors, Retry action; stale errors cleared on new requests. |
 | 18 | Configurable system prompt + payment gateway knowledge with strict security rules | **Verified** | `prompt.js` + `paymentSupportKnowledge.txt`: never ask OTP/CVV/PIN/full card; never fabricate status/refund/transactions. Live Groq test asking for a refund status + whether to share OTP/CVV returned: *"I'm not connected to any live payment system… Please don't share your OTP, CVV… contact merchant/bank support."* |
 | 19 | Security hygiene (`.env` ignored, no hardcoded keys, restricted CORS, basic rate limit) | **Verified** | `.gitignore` covers all `.env` variants; CORS allowlist, 64 KB body limit, 60 req/min limiter; `/api/health` exposes only a boolean key flag. |
-| 20 | Professional README + honest test/build execution report | **Verified** | `README.md` (18 sections incl. demo script and limitations) and this report; `client` 10/10 + `server` 6/6 tests pass; `vite build` passes. |
+| 20 | Professional README + honest test/build execution report | **Verified** | `README.md` (19 sections incl. demo script, free deployment, limitations) and this report; `client` 10/10 + `server` 6/6 tests pass; `vite build` passes. |
 
 ## Live Verification Summary
 
@@ -46,6 +46,19 @@
 | Browser console errors (clean load) | 0 |
 | Real mic / audible TTS / Hindi voice | **Unverified** — headless browser lacks mic and audio output, and has no Hindi voice installed |
 | `screen.png` visual inspection | **Unverified** — model cannot read image input |
+
+## Production Deployment Verification
+
+| Check | Result |
+| --- | --- |
+| GitHub Pages workflow | *Deploy frontend to GitHub Pages* — completed, conclusion `success` |
+| Pages site | `https://aditya1276.github.io/aditya-voice-assistant/` → `200`; assets, bundle and favicon resolve under `/aditya-voice-assistant/`; UI renders (`idle`, title correct) |
+| Render Blueprint | Sync `2fbeee5` created web service `aditya-voice-assistant-api` (free plan, Singapore) |
+| Deployed API health | `https://aditya-voice-assistant-api.onrender.com/api/health` → `200` `{status:"ok", service:"ADITYA", model:"openai/gpt-oss-20b", apiKeyConfigured:true}` |
+| Deployed CORS | Preflight from `https://aditya1276.github.io` → `204` with matching `Access-Control-Allow-Origin`; foreign origin rejected (no allow-origin header) |
+| Deployed real Groq streaming | `POST /api/chat` from Pages origin → `200 text/event-stream`, first token ≈1.6 s, full answer + `done` |
+| Live Pages site end-to-end | Header showed **Online**, `gpt-oss-20b`; real question streamed `processing → idle`; network log showed `OPTIONS /api/chat → 204`, `POST /api/chat → 200`; 0 console errors |
+| Secret hygiene | `GROQ_API_KEY` stored only as a Render environment secret and local `server/.env`; not in GitHub repo, workflow, or `render.yaml` |
 
 ## Known Bugs Found & Fixed During Verification
 
