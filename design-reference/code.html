@@ -1,0 +1,803 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADITYA — Intelligent Voice AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-void': '#050810',
+        'surface-navy': '#0B1120',
+        'surface-panel': '#101827',
+        'electric-cyan': '#22D3EE',
+        'neon-blue': '#3B82F6',
+        'violet': '#8B5CF6',
+        'primary': '#8AEBFF',
+        'on-primary': '#00363E',
+        'primary-container': '#22D3EE',
+        'on-primary-container': '#00363E',
+        'secondary': '#ADC6FF',
+        'on-secondary': '#002E6A',
+        'secondary-container': '#0566D9',
+        'on-secondary-container': '#E6ECFF',
+        'tertiary': '#E4D6FF',
+        'on-tertiary': '#3C0091',
+        'tertiary-container': '#8B5CF6',
+        'on-tertiary-container': '#0F0F0F',
+        'background': '#050810',
+        'on-background': '#F8FAFC',
+        'surface': '#0B1120',
+        'surface-dim': '#050810',
+        'surface-bright': '#1E293B',
+        'surface-container-lowest': '#050810',
+        'surface-container-low': '#0B1120',
+        'surface-container': '#101827',
+        'surface-container-high': '#182235',
+        'surface-container-highest': '#222E44',
+        'on-surface': '#F8FAFC',
+        'surface-variant': '#1E293B',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#64748B',
+        'outline-variant': '#1E293B',
+        'success': '#34D399',
+        'on-success': '#003825',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FECACA',
+        'inverse-surface': '#F8FAFC',
+        'inverse-on-surface': '#0B1120',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'orb-breathe': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'orb-breathe': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'orb-breathe': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Custom Orb & Waveform Animations (GPU-only transform & opacity) */
+    @keyframes orbBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    @keyframes orbSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes rippleExpand {
+      0% { transform: scale(0.88); opacity: 0.55; }
+      100% { transform: scale(1.26); opacity: 0; }
+    }
+    @keyframes waveBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.5; }
+      50% { transform: translateY(-6px) scale(1.25); opacity: 1; }
+    }
+
+    .orb-breathe { animation: orbBreathe 4s ease-in-out infinite; }
+    .orb-spin-slow { animation: orbSpinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .orb-spin-reverse { animation: orbSpinReverse 18s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .orb-ripple { animation: rippleExpand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; transform-box: fill-box; transform-origin: center; }
+    .orb-particle { animation: floatParticle 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    .wave-bar {
+      transform-origin: center;
+      animation: waveBar 1.4s ease-in-out infinite;
+    }
+
+    /* State-specific orb modifiers */
+    [data-voice-state="listening"] .orb-breathe { animation-duration: 1.8s; }
+    [data-voice-state="listening"] .orb-spin-slow { animation-duration: 10s; }
+    [data-voice-state="listening"] .wave-bar { animation-duration: 0.6s; }
+    [data-voice-state="thinking"] .orb-spin-slow { animation-duration: 4s; }
+    [data-voice-state="thinking"] .orb-spin-reverse { animation-duration: 3s; }
+    [data-voice-state="speaking"] .wave-bar { animation-duration: 0.5s; }
+
+    /* Atmospheric lighting & orb core glow */
+    .ambient-stage-glow {
+      background: radial-gradient(circle at 50% 28%, rgba(34, 211, 238, 0.12) 0%, rgba(59, 130, 246, 0.08) 28%, rgba(139, 92, 246, 0.05) 48%, transparent 72%);
+    }
+    .orb-halo {
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.28) 0%, rgba(59, 130, 246, 0.18) 42%, rgba(139, 92, 246, 0.12) 68%, transparent 78%);
+    }
+    .mic-cta-glow {
+      background: linear-gradient(135deg, #22D3EE 0%, #3B82F6 55%, #8B5CF6 100%);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.35), 0 0 12px rgba(59, 130, 246, 0.25);
+    }
+    .mic-cta-glow:hover {
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.55), 0 0 16px rgba(139, 92, 246, 0.35);
+    }
+
+    /* Subtle custom scrollbar */
+    .chat-scroll::-webkit-scrollbar { width: 6px; }
+    .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.2); border-radius: 9999px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb-breathe, .orb-spin-slow, .orb-spin-reverse, .orb-ripple, .orb-particle, .wave-bar {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-void text-on-surface font-body antialiased selection:bg-electric-cyan/20 selection:text-on-surface">
+
+  <!-- AppLayout Root -->
+  <div id="app-shell" data-voice-state="idle" class="min-h-[1024px] w-full flex bg-surface-void text-on-surface relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. LEFT SIDEBAR (240px collapsible glassmorphism) -->
+    <aside id="left-sidebar" aria-label="Primary Navigation" class="w-60 shrink-0 min-h-[1024px] bg-surface-panel/80 backdrop-blur-xl border-r border-outline-variant flex flex-col justify-between p-gutter-lg z-30 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <!-- Futuristic Glowing Geometric Symbol -->
+            <div class="w-9 h-9 rounded-md bg-surface-navy border border-electric-cyan/40 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="16" r="11" stroke="#22D3EE" stroke-width="1.5" stroke-opacity="0.85"></circle>
+                <circle cx="16" cy="16" r="6.5" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="3 2"></circle>
+                <circle cx="16" cy="16" r="2.5" fill="#8B5CF6"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-widest">ADITYA</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-electric-cyan uppercase tracking-wider">INTELLIGENT VOICE AI</span>
+            </div>
+          </div>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="w-8 h-8 rounded-sm flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <!-- Prominent + New Conversation Button -->
+        <!-- COMPONENT: button-with-icon -->
+        <button id="new-chat-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-primary-container text-on-primary-container font-label transition-colors duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New Conversation</span>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Workspace Sections">
+          <a href="#assistant" class="relative flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-md bg-electric-cyan/10 text-electric-cyan border border-electric-cyan/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-electric-cyan" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">graphic_eq</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Assistant</span>
+          </a>
+          <a href="#history" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Conversation History</span>
+          </a>
+          <a href="#voice-settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Voice Settings</span>
+          </a>
+          <button type="button" data-open-settings class="w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </button>
+        </nav>
+
+        <hr class="border-outline-variant">
+
+        <!-- Recent Conversations -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase px-gutter-sm">Recent Conversations</h2>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <button type="button" class="w-full text-left flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm bg-surface-container-high/60 text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                <span class="material-symbols-outlined text-title-md text-electric-cyan shrink-0" aria-hidden="true">chat_bubble</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Online Payments &amp; Gateways</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">chat_bubble_outline</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">System Design Interview Prep</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">chat_bubble_outline</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">WebRTC Audio Streaming</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">chat_bubble_outline</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Hindi Voice Synthesis</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Profile Section -->
+      <div class="pt-gutter-lg border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center border border-electric-cyan/30 shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AM</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Aarav Mehta</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Voice Workspace</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">unfold_more</span>
+      </div>
+    </aside>
+
+    <!-- CENTER STAGE + TOP HEADER -->
+    <div class="flex-1 min-w-0 min-h-[1024px] flex flex-col bg-surface-navy ambient-stage-glow relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- 2. TOP HEADER -->
+      <header class="w-full px-gutter-xl py-gutter-md bg-surface-navy/70 backdrop-blur-md border-b border-outline-variant flex items-center justify-between gap-gutter-lg z-20">
+        <div class="flex items-center gap-gutter-md">
+          <button id="expand-sidebar-btn" type="button" aria-label="Open sidebar" hidden class="w-10 h-10 rounded-md bg-surface-container border border-outline-variant items-center justify-center text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tracking-wide">ADITYA</h1>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant hidden sm:inline">Your intelligent voice assistant.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- Model Selector -->
+          <button type="button" aria-label="Select AI Model" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-electric-cyan transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">ADITYA AI</span>
+            <span class="material-symbols-outlined text-title-sm text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Online Status Badge -->
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Online</span>
+          </span>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle color theme" class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-electric-cyan transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- Settings Icon -->
+          <!-- COMPONENT: button-icon -->
+          <button data-open-settings data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-electric-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE AREA -->
+      <main class="flex-1 flex flex-col justify-between max-w-4xl w-full mx-auto px-gutter-xl pt-gutter-xl pb-gutter-lg gap-gutter-lg">
+
+        <!-- 3. CENTER HERO SECTION (Holographic AI Voice Orb + Greeting) -->
+        <section aria-label="ADITYA Voice Core" class="flex flex-col items-center text-center gap-gutter-lg">
+
+          <!-- Holographic Voice Orb -->
+          <div class="relative w-52 h-52 flex items-center justify-center">
+            <!-- Soft Ambient Glow Behind Orb -->
+            <div class="absolute inset-0 rounded-full orb-halo blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+            <!-- Symmetrical Concentric Rings & Circular Waveform SVG -->
+            <svg id="voice-orb-svg" class="w-52 h-52 orb-breathe relative z-10" viewBox="0 0 240 240" fill="none" role="img" aria-label="ADITYA holographic voice orb">
+              <defs>
+                <radialGradient id="orbCoreGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.38"></stop>
+                  <stop offset="45%" stop-color="#3B82F6" stop-opacity="0.22"></stop>
+                  <stop offset="80%" stop-color="#050810" stop-opacity="0.92"></stop>
+                  <stop offset="100%" stop-color="#050810" stop-opacity="0.98"></stop>
+                </radialGradient>
+                <linearGradient id="cyanBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22D3EE"></stop>
+                  <stop offset="50%" stop-color="#3B82F6"></stop>
+                  <stop offset="100%" stop-color="#8B5CF6"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Expanding Pulse Ripple -->
+              <circle cx="120" cy="120" r="96" stroke="#22D3EE" stroke-width="1" stroke-opacity="0.35" class="orb-ripple"></circle>
+
+              <!-- Outer Symmetrical Waveform Ring -->
+              <g class="orb-spin-slow">
+                <circle cx="120" cy="120" r="98" stroke="#22D3EE" stroke-width="1.25" stroke-opacity="0.45" stroke-dasharray="6 4"></circle>
+                <!-- Radial Audio Waveform Ticks -->
+                <line x1="120" y1="14" x2="120" y2="22" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="120" y1="218" x2="120" y2="226" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="14" y1="120" x2="22" y2="120" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="218" y1="120" x2="226" y2="120" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="45" y1="45" x2="51" y2="51" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="189" y1="189" x2="195" y2="195" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="195" y1="45" x2="189" y2="51" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="51" y1="189" x2="45" y2="195" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"></line>
+              </g>
+
+              <!-- Middle Counter-Rotating Ring -->
+              <g class="orb-spin-reverse">
+                <circle cx="120" cy="120" r="82" stroke="url(#cyanBlueGrad)" stroke-width="2" stroke-opacity="0.85" stroke-dasharray="48 16 18 16"></circle>
+                <circle cx="120" cy="120" r="70" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.5"></circle>
+              </g>
+
+              <!-- Dark Transparent Center with Violet Inner Glow -->
+              <circle cx="120" cy="120" r="58" fill="url(#orbCoreGrad)" stroke="#22D3EE" stroke-width="1.5" stroke-opacity="0.7"></circle>
+              <circle cx="120" cy="120" r="42" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="4 4"></circle>
+
+              <!-- Symmetrical Inner Audio Core Bars -->
+              <g fill="#22D3EE" fill-opacity="0.85">
+                <rect x="103" y="112" width="3" height="16" rx="1.5" class="wave-bar" style="animation-delay: 0ms;"></rect>
+                <rect x="110" y="106" width="3" height="28" rx="1.5" class="wave-bar" style="animation-delay: 150ms;"></rect>
+                <rect x="118.5" y="100" width="3" height="40" rx="1.5" class="wave-bar" style="animation-delay: 300ms;"></rect>
+                <rect x="127" y="106" width="3" height="28" rx="1.5" class="wave-bar" style="animation-delay: 150ms;"></rect>
+                <rect x="134" y="112" width="3" height="16" rx="1.5" class="wave-bar" style="animation-delay: 0ms;"></rect>
+              </g>
+
+              <!-- Floating Tiny Particles -->
+              <circle cx="48" cy="78" r="2" fill="#22D3EE" class="orb-particle" style="animation-delay: 0s;"></circle>
+              <circle cx="192" cy="84" r="1.75" fill="#8B5CF6" class="orb-particle" style="animation-delay: 0.9s;"></circle>
+              <circle cx="176" cy="176" r="2" fill="#3B82F6" class="orb-particle" style="animation-delay: 1.6s;"></circle>
+              <circle cx="66" cy="170" r="1.5" fill="#22D3EE" class="orb-particle" style="animation-delay: 2.2s;"></circle>
+            </svg>
+          </div>
+
+          <!-- Hero Typography -->
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Hello, I&#39;m ADITYA.</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">Ask me anything. I&#39;m listening.</p>
+          </div>
+
+          <!-- 4. REAL-TIME VOICE STATUS PILL + WAVEFORM -->
+          <div class="flex items-center justify-center gap-gutter-md flex-wrap">
+            <!-- COMPONENT: badge-status -->
+            <span id="voice-status-pill" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" aria-live="polite" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded-full bg-surface-container/90 backdrop-blur-md border border-outline-variant text-on-surface">
+              <span id="voice-status-dot" class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+              <span id="voice-status-text" data-design-text-token="label-lg" class="font-label text-label-lg">Ready to listen</span>
+              <!-- Subtle Animated Waveform Next to Status -->
+              <span class="inline-flex items-center gap-0.5 h-3.5 ml-gutter-xs" aria-hidden="true">
+                <span class="w-0.5 h-2 bg-electric-cyan rounded-full wave-bar" style="animation-delay: 0ms;"></span>
+                <span class="w-0.5 h-3.5 bg-neon-blue rounded-full wave-bar" style="animation-delay: 120ms;"></span>
+                <span class="w-0.5 h-2.5 bg-violet rounded-full wave-bar" style="animation-delay: 240ms;"></span>
+                <span class="w-0.5 h-3 bg-electric-cyan rounded-full wave-bar" style="animation-delay: 360ms;"></span>
+              </span>
+            </span>
+          </div>
+
+          <!-- 5. VOICE CONTROL PANEL -->
+          <div class="flex flex-col items-center gap-gutter-sm">
+            <div class="flex items-center justify-center gap-gutter-lg px-gutter-xl py-gutter-md rounded-xl bg-surface-panel/70 backdrop-blur-md border border-outline-variant">
+              <!-- Mute / Unmute -->
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <button id="mute-btn" type="button" aria-label="Mute microphone" class="w-11 h-11 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-electric-cyan transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic_off</span>
+                </button>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Mute</span>
+              </div>
+
+              <!-- Stop Response -->
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <button id="stop-btn" type="button" aria-label="Stop response" class="w-11 h-11 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">stop_circle</span>
+                </button>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Stop</span>
+              </div>
+
+              <!-- Primary Circular Microphone CTA -->
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <button id="primary-mic-btn" type="button" aria-label="Start voice conversation" class="w-16 h-16 rounded-full mic-cta-glow border-2 border-electric-cyan flex items-center justify-center text-surface-void transition-transform duration-state-change hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                  <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">mic</span>
+                </button>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-electric-cyan">Speak</span>
+              </div>
+
+              <!-- Language Selector -->
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <button id="lang-btn" type="button" aria-label="Switch voice language" class="h-11 px-gutter-md rounded-full bg-surface-container border border-outline-variant flex items-center gap-gutter-xs text-on-surface hover:border-electric-cyan transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                  <span class="material-symbols-outlined text-title-md text-electric-cyan" aria-hidden="true">translate</span>
+                  <span id="lang-label" data-design-text-token="label-md" class="font-label text-label-md">English / Hindi</span>
+                </button>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Language</span>
+              </div>
+
+              <!-- Voice Output Toggle -->
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <button id="voice-output-btn" type="button" aria-pressed="true" aria-label="Toggle spoken voice output" class="w-11 h-11 rounded-full bg-electric-cyan/15 border border-electric-cyan/50 flex items-center justify-center text-electric-cyan hover:bg-electric-cyan/25 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+                </button>
+                <span id="voice-output-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Voice On</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Click the microphone or type your message below.</p>
+          </div>
+        </section>
+
+        <!-- 6. CHAT CONVERSATION AREA -->
+        <section aria-label="Conversation" class="flex-1 flex flex-col gap-gutter-md">
+          <div id="chat-stream" class="chat-scroll max-h-64 overflow-y-auto flex flex-col gap-gutter-lg pr-gutter-sm">
+
+            <!-- User Message (Aligned Right) -->
+            <div class="flex flex-col items-end gap-gutter-xs">
+              <div class="max-w-lg px-gutter-lg py-gutter-md rounded-xl rounded-br-sm bg-secondary-container text-on-secondary-container border border-neon-blue/30">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">How do online payments work?</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums px-gutter-xs">10:42 AM</span>
+            </div>
+
+            <!-- ADITYA Assistant Message (Aligned Left) -->
+            <div class="flex items-center gap-gutter-md max-w-2xl">
+              <!-- Small AI Logo Beside Assistant Message -->
+              <div class="w-8 h-8 rounded-full bg-surface-panel border border-electric-cyan/40 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8" stroke="#22D3EE" stroke-width="1.5"></circle>
+                  <circle cx="12" cy="12" r="3" fill="#8B5CF6"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="px-gutter-lg py-gutter-md rounded-xl rounded-tl-sm bg-surface-panel/85 backdrop-blur-md border border-outline-variant text-on-surface">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">Online payments securely transfer money between a customer and a merchant through a payment gateway. The gateway encrypts payment details, communicates with banks, and confirms the transaction.</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md px-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">ADITYA • 10:42 AM</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" aria-label="Copy response" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-electric-cyan hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                    </button>
+                    <button type="button" aria-label="Regenerate response" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-electric-cyan hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                    </button>
+                    <button type="button" aria-label="Replay spoken audio" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-electric-cyan hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 7. FLOATING MESSAGE INPUT BAR -->
+        <section aria-label="Message Composer" class="flex flex-col items-center gap-gutter-sm">
+          <form id="composer-form" class="w-full flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-panel/90 backdrop-blur-xl border border-outline-variant focus-within:border-electric-cyan focus-within:ring-1 focus-within:ring-electric-cyan shadow-lg">
+            <button type="button" aria-label="Attach file" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">attach_file</span>
+            </button>
+            <label for="composer-input" class="sr-only">Ask ADITYA anything</label>
+            <input id="composer-input" type="text" placeholder="Ask ADITYA anything..." class="flex-1 bg-transparent border-0 p-0 text-on-surface placeholder-on-surface-variant text-body-md focus:ring-0">
+            <button type="button" aria-label="Voice input" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-electric-cyan hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+            </button>
+            <button type="submit" aria-label="Send message" class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:bg-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+            </button>
+          </form>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant text-center">ADITYA can make mistakes. Please verify important information.</p>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- 8. RIGHT-SIDE INTELLIGENCE PANEL (280px collapsible on smaller screens) -->
+    <aside id="right-panel" aria-label="Assistant Intelligence Panel" class="w-70 hidden lg:flex shrink-0 min-h-[1024px] bg-surface-panel/80 backdrop-blur-xl border-l border-outline-variant flex-col justify-between p-gutter-lg gap-gutter-xl z-20" style="width: 280px;" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+
+        <!-- Assistant Status Section -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">ASSISTANT STATUS</h2>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <!-- Mini Card 1: Voice Input -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant flex items-center justify-between">
+              <div class="flex flex-col">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Voice Input</h3>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Active</p>
+              </div>
+              <span class="material-symbols-outlined text-electric-cyan text-title-lg" aria-hidden="true">mic</span>
+            </article>
+
+            <!-- Mini Card 2: Response Mode -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant flex items-center justify-between">
+              <div class="flex flex-col">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Response Mode</h3>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Conversational</p>
+              </div>
+              <span class="material-symbols-outlined text-neon-blue text-title-lg" aria-hidden="true">forum</span>
+            </article>
+
+            <!-- Mini Card 3: Language -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant flex items-center justify-between">
+              <div class="flex flex-col">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Language</h3>
+                <p id="panel-lang-value" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">English</p>
+              </div>
+              <span class="material-symbols-outlined text-violet text-title-lg" aria-hidden="true">language</span>
+            </article>
+
+            <!-- Mini Card 4: Voice Output -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant flex items-center justify-between">
+              <div class="flex flex-col">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Voice Output</h3>
+                <p id="panel-voice-value" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Enabled</p>
+              </div>
+              <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">volume_up</span>
+            </article>
+          </div>
+
+          <!-- Decorative Audio Waveform Visualization -->
+          <div class="p-gutter-md rounded-md bg-surface-navy/80 border border-outline-variant flex items-center justify-center gap-1 h-12" aria-hidden="true">
+            <span class="w-1 h-3 bg-electric-cyan/60 rounded-full wave-bar" style="animation-delay: 0ms;"></span>
+            <span class="w-1 h-6 bg-electric-cyan rounded-full wave-bar" style="animation-delay: 100ms;"></span>
+            <span class="w-1 h-4 bg-neon-blue rounded-full wave-bar" style="animation-delay: 200ms;"></span>
+            <span class="w-1 h-7 bg-electric-cyan rounded-full wave-bar" style="animation-delay: 300ms;"></span>
+            <span class="w-1 h-5 bg-violet rounded-full wave-bar" style="animation-delay: 400ms;"></span>
+            <span class="w-1 h-8 bg-electric-cyan rounded-full wave-bar" style="animation-delay: 500ms;"></span>
+            <span class="w-1 h-4 bg-neon-blue rounded-full wave-bar" style="animation-delay: 250ms;"></span>
+            <span class="w-1 h-6 bg-violet rounded-full wave-bar" style="animation-delay: 150ms;"></span>
+            <span class="w-1 h-3 bg-electric-cyan/60 rounded-full wave-bar" style="animation-delay: 50ms;"></span>
+          </div>
+        </div>
+
+        <hr class="border-outline-variant">
+
+        <!-- Quick Prompts Section -->
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">QUICK PROMPTS</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- COMPONENT: card-interactive-2 -->
+            <div role="button" tabindex="0" data-prompt="Explain online payments" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="quick-prompt-card p-gutter-md rounded-md bg-surface-container/70 backdrop-blur-md border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-electric-cyan cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Explain online payments</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md shrink-0" aria-hidden="true">arrow_forward</span>
+            </div>
+
+            <div role="button" tabindex="0" data-prompt="What is a payment gateway?" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="quick-prompt-card p-gutter-md rounded-md bg-surface-container/70 backdrop-blur-md border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-electric-cyan cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">What is a payment gateway?</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md shrink-0" aria-hidden="true">arrow_forward</span>
+            </div>
+
+            <div role="button" tabindex="0" data-prompt="Help me prepare for an interview" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="quick-prompt-card p-gutter-md rounded-md bg-surface-container/70 backdrop-blur-md border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-electric-cyan cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Help me prepare for an interview</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md shrink-0" aria-hidden="true">arrow_forward</span>
+            </div>
+
+            <div role="button" tabindex="0" data-prompt="Explain a technical concept" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="quick-prompt-card p-gutter-md rounded-md bg-surface-container/70 backdrop-blur-md border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-electric-cyan cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Explain a technical concept</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md shrink-0" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle State Previewer for Interactive Prototyping -->
+      <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">VOICE STATE PREVIEW</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" data-set-state="idle" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface border border-electric-cyan/40 text-label-md">Idle</button>
+          <button type="button" data-set-state="listening" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface text-label-md">Listening</button>
+          <button type="button" data-set-state="thinking" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface text-label-md">Thinking</button>
+          <button type="button" data-set-state="speaking" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface text-label-md">Speaking</button>
+          <button type="button" data-set-state="error" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:text-error text-label-md">Error</button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Settings Modal (Hidden by default) -->
+  <div id="settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" class="fixed inset-0 z-50 bg-surface-void/80 backdrop-blur-sm flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-md rounded-xl bg-surface-panel border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 id="settings-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">ADITYA Voice Settings</h2>
+        <button id="close-settings-btn" type="button" aria-label="Close settings" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container border border-outline-variant">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Auto-speak responses</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-electric-cyan">Enabled</span>
+        </div>
+        <div class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container border border-outline-variant">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Primary Language</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">English / Hindi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const shell = document.getElementById('app-shell');
+      const statusText = document.getElementById('voice-status-text');
+      const statusDot = document.getElementById('voice-status-dot');
+      const leftSidebar = document.getElementById('left-sidebar');
+      const collapseBtn = document.getElementById('collapse-sidebar-btn');
+      const expandBtn = document.getElementById('expand-sidebar-btn');
+      const primaryMicBtn = document.getElementById('primary-mic-btn');
+      const stopBtn = document.getElementById('stop-btn');
+      const langBtn = document.getElementById('lang-btn');
+      const langLabel = document.getElementById('lang-label');
+      const panelLangValue = document.getElementById('panel-lang-value');
+      const voiceOutputBtn = document.getElementById('voice-output-btn');
+      const voiceOutputLabel = document.getElementById('voice-output-label');
+      const panelVoiceValue = document.getElementById('panel-voice-value');
+      const composerForm = document.getElementById('composer-form');
+      const composerInput = document.getElementById('composer-input');
+      const chatStream = document.getElementById('chat-stream');
+      const settingsModal = document.getElementById('settings-modal');
+      const closeSettingsBtn = document.getElementById('close-settings-btn');
+
+      const stateConfig = {
+        idle: { text: 'Ready to listen', dotClass: 'w-2 h-2 rounded-full bg-electric-cyan' },
+        listening: { text: 'Listening...', dotClass: 'w-2 h-2 rounded-full bg-electric-cyan animate-ping' },
+        thinking: { text: 'Thinking...', dotClass: 'w-2 h-2 rounded-full bg-violet' },
+        speaking: { text: 'Speaking...', dotClass: 'w-2 h-2 rounded-full bg-neon-blue' },
+        error: { text: 'Microphone unavailable — Retry', dotClass: 'w-2 h-2 rounded-full bg-error' }
+      };
+
+      function setVoiceState(state) {
+        const cfg = stateConfig[state] || stateConfig.idle;
+        shell.setAttribute('data-voice-state', state);
+        statusText.textContent = cfg.text;
+        statusDot.className = cfg.dotClass;
+      }
+
+      document.querySelectorAll('[data-set-state]').forEach((btn) => {
+        btn.addEventListener('click', () => setVoiceState(btn.getAttribute('data-set-state')));
+      });
+
+      primaryMicBtn.addEventListener('click', () => {
+        const current = shell.getAttribute('data-voice-state');
+        setVoiceState(current === 'listening' ? 'idle' : 'listening');
+      });
+
+      stopBtn.addEventListener('click', () => setVoiceState('idle'));
+
+      collapseBtn.addEventListener('click', () => {
+        leftSidebar.hidden = true;
+        expandBtn.hidden = false;
+        expandBtn.classList.add('inline-flex');
+      });
+
+      expandBtn.addEventListener('click', () => {
+        leftSidebar.hidden = false;
+        expandBtn.hidden = true;
+        expandBtn.classList.remove('inline-flex');
+      });
+
+      let isHindi = false;
+      langBtn.addEventListener('click', () => {
+        isHindi = !isHindi;
+        langLabel.textContent = isHindi ? 'Hindi / English' : 'English / Hindi';
+        panelLangValue.textContent = isHindi ? 'Hindi' : 'English';
+      });
+
+      let voiceEnabled = true;
+      voiceOutputBtn.addEventListener('click', () => {
+        voiceEnabled = !voiceEnabled;
+        voiceOutputBtn.setAttribute('aria-pressed', String(voiceEnabled));
+        voiceOutputLabel.textContent = voiceEnabled ? 'Voice On' : 'Voice Off';
+        panelVoiceValue.textContent = voiceEnabled ? 'Enabled' : 'Muted';
+      });
+
+      document.querySelectorAll('.quick-prompt-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          composerInput.value = card.getAttribute('data-prompt') || '';
+          composerInput.focus();
+        });
+      });
+
+      composerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = composerInput.value.trim();
+        if (!text) return;
+        const userBubble = document.createElement('div');
+        userBubble.className = 'flex flex-col items-end gap-gutter-xs';
+        userBubble.innerHTML = `<div class="max-w-lg px-gutter-lg py-gutter-md rounded-xl rounded-br-sm bg-secondary-container text-on-secondary-container border border-neon-blue/30"><p data-design-text-token="body-md" class="font-body text-body-md text-pretty"></p></div><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums px-gutter-xs">Just now</span>`;
+        userBubble.querySelector('p').textContent = text;
+        chatStream.appendChild(userBubble);
+        composerInput.value = '';
+        chatStream.scrollTop = chatStream.scrollHeight;
+        setVoiceState('thinking');
+        setTimeout(() => setVoiceState('speaking'), 800);
+      });
+
+      document.querySelectorAll('[data-open-settings]').forEach((el) => {
+        el.addEventListener('click', () => { settingsModal.hidden = false; });
+      });
+      closeSettingsBtn.addEventListener('click', () => { settingsModal.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>
