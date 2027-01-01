@@ -1,12 +1,10 @@
-import { Menu, Moon, Settings, Sun } from 'lucide-react';
+import { Menu, Settings } from 'lucide-react';
 
 export default function Header({
   onExpandSidebar,
   sidebarCollapsed,
   backendOnline,
   modelName,
-  theme,
-  onToggleTheme,
   onOpenSettings,
 }) {
   const statusLabel = backendOnline === null ? 'Connecting' : backendOnline ? 'Online' : 'Offline';
@@ -18,7 +16,7 @@ export default function Header({
   const dotColor = backendOnline === true ? 'bg-success' : backendOnline === false ? 'bg-error' : 'bg-warning';
 
   return (
-    <header className="w-full px-gutter-xl py-gutter-md bg-surface-navy/70 backdrop-blur-md border-b border-outline-variant flex items-center justify-between gap-gutter-lg z-20">
+    <header className="w-full px-gutter-xl py-gutter-md bg-surface-navy/70 backdrop-blur-md border-b border-outline-variant flex items-center justify-between gap-gutter-lg z-40">
       <div className="flex items-center gap-gutter-md">
         {sidebarCollapsed && (
           <button
@@ -51,15 +49,6 @@ export default function Header({
           <span className={`w-2 h-2 rounded-full ${dotColor}`} aria-hidden="true" />
           <span className="font-label text-label-md">{statusLabel}</span>
         </span>
-
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-          className="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-electric-cyan transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
-        >
-          {theme === 'light' ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
-        </button>
 
         <button
           type="button"

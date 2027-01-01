@@ -3,8 +3,8 @@ import { ArrowRight, AudioLines, CheckCircle2, Cpu, MessageCircle, Languages, Mi
 const QUICK_PROMPTS = [
   'Explain online payments',
   'What is a payment gateway?',
-  'Help me prepare for an interview',
-  'Explain a technical concept',
+  'Why did my payment fail?',
+  'How long do refunds take?',
 ];
 
 export default function AssistantStatusPanel({

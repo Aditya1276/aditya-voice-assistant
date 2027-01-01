@@ -32,7 +32,7 @@ export default function SettingsModal({ open, settings, voices, onClose, onUpdat
     >
       <div className="w-full max-w-md rounded-xl bg-surface-panel border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between">
-          <h2 id="settings-modal-title" className="font-headline text-headline-md">ADITYA Voice Settings</h2>
+          <h2 id="settings-modal-title" className="font-headline text-headline-md">ADITYA Settings</h2>
           <button
             type="button"
             onClick={onClose}

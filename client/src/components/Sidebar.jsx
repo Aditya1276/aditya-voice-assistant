@@ -1,4 +1,4 @@
-import { PanelLeftClose, Plus, AudioLines, History, SlidersHorizontal, Settings, MessageSquare, MessageSquareText, Trash2 } from 'lucide-react';
+import { PanelLeftClose, Plus, AudioLines, History, MessageSquare, MessageSquareText, Trash2 } from 'lucide-react';
 import BrandMark from './BrandMark.jsx';
 
 export default function Sidebar({
@@ -7,8 +7,6 @@ export default function Sidebar({
   onSelect,
   onNew,
   onDelete,
-  onOpenSettings,
-  onOpenVoiceSettings,
   onCollapse,
   className = '',
 }) {
@@ -66,22 +64,6 @@ export default function Sidebar({
             <History className="w-5 h-5" aria-hidden="true" />
             <span className="font-label text-label-lg">Conversation History</span>
           </a>
-          <button
-            type="button"
-            onClick={onOpenVoiceSettings}
-            className="w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
-          >
-            <SlidersHorizontal className="w-5 h-5" aria-hidden="true" />
-            <span className="font-label text-label-lg">Voice Settings</span>
-          </button>
-          <button
-            type="button"
-            onClick={onOpenSettings}
-            className="w-full text-left flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
-          >
-            <Settings className="w-5 h-5" aria-hidden="true" />
-            <span className="font-label text-label-lg">Settings</span>
-          </button>
         </nav>
 
         <hr className="border-outline-variant" />

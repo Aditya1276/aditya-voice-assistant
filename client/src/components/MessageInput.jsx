@@ -63,7 +63,7 @@ export default function MessageInput({
           <input type="file" accept=".txt,.md,text/plain" onChange={handleAttach} className="sr-only" aria-label="Attach text file" />
         </label>
 
-        <label htmlFor="composer-input" className="sr-only">Ask ADITYA anything</label>
+        <label htmlFor="composer-input" className="sr-only">Ask ADITYA about payments</label>
         <textarea
           id="composer-input"
           ref={textareaRef}
@@ -71,7 +71,7 @@ export default function MessageInput({
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Ask ADITYA anything..."
+          placeholder="Ask ADITYA about payments..."
           className="flex-1 bg-transparent border-0 p-0 text-on-surface placeholder-on-surface-variant text-body-md focus:ring-0 resize-none max-h-[120px] py-gutter-xs"
         />
 

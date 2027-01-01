@@ -1,16 +1,12 @@
-import { Mic, MicOff, Square, Languages, Volume2, VolumeX } from 'lucide-react';
+import { Mic, MicOff, Square } from 'lucide-react';
 
 export default function VoiceControls({
   status,
-  language,
-  voiceEnabled,
   micMuted,
   recognitionSupported,
   onToggleMicMute,
   onSpeak,
   onStop,
-  onToggleLanguage,
-  onToggleVoiceOutput,
 }) {
   const listening = status === 'listening';
   const active = status !== 'idle';
@@ -61,41 +57,9 @@ export default function VoiceControls({
           </button>
           <span className="font-label text-label-md text-electric-cyan">{listening ? 'Listening' : 'Speak'}</span>
         </div>
-
-        {/* Language Selector */}
-        <div className="flex flex-col items-center gap-gutter-xs">
-          <button
-            type="button"
-            onClick={onToggleLanguage}
-            aria-label="Switch voice language"
-            className="h-11 px-gutter-md rounded-full bg-surface-container border border-outline-variant flex items-center gap-gutter-xs text-on-surface hover:border-electric-cyan transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
-          >
-            <Languages className="w-4 h-4 text-electric-cyan" aria-hidden="true" />
-            <span className="font-label text-label-md">{language === 'hi-IN' ? 'हिन्दी / EN' : 'English / हिं'}</span>
-          </button>
-          <span className="font-label text-label-md text-on-surface-variant">Language</span>
-        </div>
-
-        {/* Voice Output Toggle */}
-        <div className="flex flex-col items-center gap-gutter-xs">
-          <button
-            type="button"
-            onClick={onToggleVoiceOutput}
-            aria-pressed={voiceEnabled}
-            aria-label="Toggle spoken voice output"
-            className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan ${
-              voiceEnabled
-                ? 'bg-electric-cyan/15 border border-electric-cyan/50 text-electric-cyan hover:bg-electric-cyan/25'
-                : 'bg-surface-container border border-outline-variant text-on-surface-variant'
-            }`}
-          >
-            {voiceEnabled ? <Volume2 className="w-5 h-5" aria-hidden="true" /> : <VolumeX className="w-5 h-5" aria-hidden="true" />}
-          </button>
-          <span className="font-label text-label-md text-on-surface-variant">{voiceEnabled ? 'Voice On' : 'Voice Off'}</span>
-        </div>
       </div>
       <p className="font-body text-body-sm text-on-surface-variant text-center">
-        {recognitionSupported ? 'Click the microphone or type your message below.' : 'Voice input is unsupported in this browser. Use Chrome or Edge, or type below.'}
+        {recognitionSupported ? 'Click the microphone or type your message below. Language, voice, theme and other settings are in Settings.' : 'Voice input is unsupported in this browser. Use Chrome or Edge, or type below.'}
       </p>
     </div>
   );

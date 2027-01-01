@@ -46,15 +46,6 @@ export default function App() {
     assistant.startListening();
   }, [assistant, micMuted]);
 
-  const handleToggleLanguage = useCallback(() => {
-    if (status === 'listening') assistant.stopAll();
-    chat.updateSettings({ language: settings.language === 'hi-IN' ? 'en-IN' : 'hi-IN', voiceURI: '' });
-  }, [assistant, chat, settings.language, status]);
-
-  const handleToggleVoiceOutput = useCallback(() => {
-    chat.updateSettings({ voiceEnabled: !settings.voiceEnabled });
-  }, [chat, settings.voiceEnabled]);
-
   const handleSend = useCallback((text) => {
     setReplayMessageId(null);
     assistant.sendMessage(text);
@@ -112,8 +103,6 @@ export default function App() {
           onSelect={(id) => { assistant.stopAll(); chat.selectConversation(id); }}
           onNew={handleNewConversation}
           onDelete={(id) => { assistant.stopAll(); chat.deleteConversation(id); }}
-          onOpenSettings={() => setSettingsOpen(true)}
-          onOpenVoiceSettings={() => setSettingsOpen(true)}
           onCollapse={() => setSidebarCollapsed(true)}
         />
       </div>
@@ -124,8 +113,6 @@ export default function App() {
           sidebarCollapsed={sidebarCollapsed}
           backendOnline={assistant.backendOnline}
           modelName={assistant.modelName}
-          theme={settings.theme}
-          onToggleTheme={() => chat.updateSettings({ theme: settings.theme === 'light' ? 'dark' : 'light' })}
           onOpenSettings={() => setSettingsOpen(true)}
         />
 
@@ -151,15 +138,11 @@ export default function App() {
 
             <VoiceControls
               status={status}
-              language={settings.language}
-              voiceEnabled={settings.voiceEnabled}
               micMuted={micMuted}
               recognitionSupported={assistant.recognitionSupported}
               onToggleMicMute={handleToggleMicMute}
               onSpeak={handleSpeak}
               onStop={assistant.stopAll}
-              onToggleLanguage={handleToggleLanguage}
-              onToggleVoiceOutput={handleToggleVoiceOutput}
             />
           </section>
 
@@ -173,6 +156,7 @@ export default function App() {
             onRegenerate={handleRegenerate}
             onReplay={handleReplay}
           />
+          
 
           <MessageInput
             onSend={handleSend}

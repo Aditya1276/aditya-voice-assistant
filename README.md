@@ -327,7 +327,7 @@ cd server && npm test     # 6 tests: health, validation, missing key, SSE parsin
 2. **Text streaming** — Type *"Explain how online payments work"* and press Enter. Show `processing → speaking`, tokens arriving incrementally, and the status pill + orb colors changing.
 3. **Stop** — Send another question and click **Stop** mid-stream. Explain the `AbortController` chain: fetch aborted → `res.on('close')` → upstream Groq aborted → TTS cancelled → queues cleared → `idle`.
 4. **Voice input** — Click **Speak**, grant mic permission, say *"What is a payment gateway?"* Show interim transcript and automatic submission of the final transcript. *(If no microphone is available, demonstrate via the composer and explain the Web Speech API flow.)*
-5. **Language switch** — Click **Language** to toggle `en-IN` / `hi-IN`; open **Settings** to show language, auto-speak, speech rate, voice selection, and theme.
+5. **Language & settings** — Open **Settings** (gear icon in the header) to switch `en-IN` / `hi-IN`, auto-speak, speech rate, voice selection, theme, or clear history. All settings live in this single dialog.
 6. **History & actions** — Use **New Conversation**, switch between recent conversations, **Copy**, **Regenerate**, **Replay**, and **Delete**; reload to show `localStorage` persistence.
 7. **Safe domain grounding** — Ask *"My payment is pending, did you refund it?"* Show that ADITYA explains general concepts and refuses to fabricate status or ask for OTP/CVV.
 8. **Backend transparency** — Show `GET /api/health` and the SSE frame format (`event: token`), plus `npm test` results.
